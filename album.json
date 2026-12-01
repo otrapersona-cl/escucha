@@ -16,9 +16,9 @@
   ],
   "links": {
     "bandcamp": "",
-    "spotify": "",
+    "spotify": "https://open.spotify.com/intl-es/artist/7t8R7A5aFjd2pIoNwQIssi",
     "youtube": "",
-    "instagram": ""
+    "instagram": "https://www.instagram.com/otrapersonabanda"
   },
   "hls": "./assets/stream/album.m3u8"
 }
