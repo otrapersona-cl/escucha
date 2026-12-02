@@ -16,6 +16,7 @@ const currentIndex=()=>book?clamp(book.getCurrentPageIndex(),0,TOTAL-1):0;
 function updateIndicator(){
   const idx=currentIndex();
   const portrait=!book||book.getOrientation()==='portrait';
+  document.documentElement.dataset.bookOrientation=portrait?'portrait':'landscape';
   const first=idx+1;
   const pair=portrait||idx===0||idx===TOTAL-1?`${first}`:`${first}–${Math.min(first+1,TOTAL)}`;
   $('pageNumber').textContent=`${pair} / ${TOTAL}`;
@@ -26,9 +27,11 @@ function init(){
  try{
   if(typeof St==='undefined'||typeof St.PageFlip!=='function')throw Error('Motor de hojas no disponible');
   book=new St.PageFlip($('flipbook'),{
-   width:570,height:570,size:'stretch',minWidth:190,minHeight:190,maxWidth:720,maxHeight:720,
+   // Siempre mantener dos páginas enfrentadas, incluso en pantallas angostas.
+   // El zoom separado permite leer cada página sin forzar vista de una hoja.
+   width:570,height:570,size:'stretch',minWidth:115,minHeight:115,maxWidth:720,maxHeight:720,
    drawShadow:true,maxShadowOpacity:.29,flippingTime:matchMedia('(prefers-reduced-motion: reduce)').matches?210:680,
-   usePortrait:true,autoSize:false,showCover:true,mobileScrollSupport:false,swipeDistance:32,
+   usePortrait:false,autoSize:false,showCover:true,mobileScrollSupport:false,swipeDistance:32,
    clickEventForward:false,startZIndex:1
   });
   book.on('flip',updateIndicator);

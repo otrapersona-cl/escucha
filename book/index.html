@@ -18,7 +18,7 @@
 .reader-close{border:1px solid var(--hair);background:transparent;border-radius:4px;padding:8px 12px;font-size:11px;min-height:39px}
 .book-zone{position:relative;flex:1;min-height:0;width:100%;padding:clamp(12px,2.5vw,30px);display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
 .book-zone:before{content:"";position:absolute;left:8%;right:8%;bottom:13%;height:12px;filter:blur(13px);background:rgba(39,33,24,.14);border-radius:50%;z-index:-1}
-#flipbook{width:100%;height:100%;max-width:1350px;max-height:780px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#flipbook{width:100%;height:100%;min-width:0;max-width:1350px;max-height:780px;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 #flipbook canvas{max-width:100%}
 #loading{position:absolute;inset:auto auto 38px auto;text-align:center;color:var(--soft);font-size:11px;letter-spacing:.045em}
 .reader-foot{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;border-top:1px solid var(--hair);padding:12px clamp(16px,3.6vw,48px);gap:14px;min-height:76px}
@@ -58,7 +58,7 @@
   <div id="loading" role="status">Abriendo las páginas…</div>
 </main>
 <footer class="reader-foot">
- <div class="reader-tip">Desliza o arrastra el borde de la hoja</div>
+ <div class="reader-tip">Pliegos enfrentados · amplía una página para leer</div>
  <div class="nav-controls"><button id="prev" class="nav-btn" type="button" aria-label="Página anterior">←</button><span id="pageNumber" role="status" aria-live="polite">1 / 28</span><button id="next" class="nav-btn" type="button" aria-label="Página siguiente">→</button></div>
  <button type="button" id="zoomOpen" class="action-btn">Ampliar <span aria-hidden="true">↗</span></button>
 </footer>

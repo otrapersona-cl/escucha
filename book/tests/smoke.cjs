@@ -54,11 +54,19 @@ const server=http.createServer((req,res)=>{
   assert.equal(pg,'1 / 28');
   await phone.locator('#next').click();await phone.waitForTimeout(1050);
   const phonePage=(await phone.locator('#pageNumber').innerText()).trim();
-  console.log('MOBILE_PAGE',phonePage);
-  assert.match(phonePage,/^2 \/ 28$/,'Phone should display one page at a time');
+  const phoneOrientation=await phone.evaluate(()=>document.documentElement.dataset.bookOrientation);
+  console.log('MOBILE_SPREAD',phonePage,phoneOrientation);
+  assert.equal(phoneOrientation,'landscape','Mobile must preserve double-page orientation');
+  assert.equal(phonePage,'2–3 / 28','Mobile must display a facing spread 2–3');
   await phone.screenshot({path:'/tmp/poemario-phone.png'});
   await phone.locator('#zoomOpen').click();
   assert.ok(await phone.locator('#zoomImg').isVisible());
+  assert.match(await phone.locator('#zoomImg').getAttribute('src'),/page-02\.webp/);
+  await phone.locator('#zoomClose').click();
+  await phone.setViewportSize({width:320,height:650});
+  await phone.waitForTimeout(450);
+  assert.equal(await phone.evaluate(()=>document.documentElement.dataset.bookOrientation),'landscape','Narrow phone must still show spreads');
+  console.log('NARROW_MOBILE_SPREAD',await phone.locator('#pageNumber').innerText());
 
   const main=await browser.newPage({viewport:{width:1200,height:880}});
   main.on('pageerror',e=>errors.push('main: '+e.message));
@@ -78,6 +86,6 @@ const server=http.createServer((req,res)=>{
   });
   assert.ok(await main.locator('#bookDialog').evaluate(el=>el.open),'Cover swipe did not open the reader');
   assert.deepEqual(errors,[],'Browser JavaScript exceptions');
-  console.log('SUCCESS: cover, interior spread, single-page phone, zoom, modal, swipe, audio preservation');
+  console.log('SUCCESS: cover, facing spreads on desktop and phone (390px and 320px), zoom, modal, swipe, audio preservation');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
