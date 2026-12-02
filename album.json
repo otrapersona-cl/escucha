@@ -1,13 +1,13 @@
 {
   "artist": "Otrapersona",
   "album": "Otrapersona",
-  "cover": "./assets/portada.jpg",
+  "cover": "./assets/portada-real.webp",
   "mediaArtwork": "./assets/portada-512.jpg",
   "duration": 2127.899333,
   "tracks": [
     {
       "title": "intro",
-      "start": 0.0
+      "start": 0
     },
     {
       "title": "marginal",

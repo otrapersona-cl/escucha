@@ -35,6 +35,30 @@
 .foot{margin-top:auto;border-bottom:0;border-top:1px solid var(--line);padding:18px 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(hover:hover){.cover-play:not(:disabled):hover{background:rgba(0,0,0,.76)}.control:not(:disabled):hover{filter:brightness(1.17)}.track:not(:disabled):hover{background:var(--panel);color:var(--ink)}a.platform:hover{filter:brightness(1.07);transform:translateY(-1px)}}@media(prefers-reduced-motion:no-preference){button,a{transition:background-color .18s,border-color .18s,filter .18s,color .18s,transform .18s}}@media(max-width:780px){.page{padding:18px 20px 24px}.layout{grid-template-columns:1fr;gap:28px;padding:24px 0 36px}.cover-caption{margin-top:10px}h1{font-size:clamp(44px,11vw,72px)}.sub{margin-bottom:24px}.platforms{margin-top:30px}.cover-play{width:85px}.foot{gap:8px}.small,.label{font-size:9px}.status{margin-bottom:21px}}
 .transport{position:relative;gap:clamp(12px,4vw,23px)}.control.repeat{width:44px;height:44px;color:var(--muted);background:transparent;border:1px solid transparent;flex-shrink:0}.control.repeat .icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}.control.repeat[aria-pressed=true]{color:var(--ochre);background:var(--panel);border-color:var(--ochre)}.control.repeat:not([aria-pressed=true]){opacity:.75}.transport .control{flex-shrink:0}
 @media(max-width:340px){.transport{gap:10px}.transport .control:not(.primary){width:44px;height:44px}.transport .control.primary{width:60px;height:60px}}
+
+/* Portada y texto editorial: un solo bloque, reposicionado por grid en móvil */
+.layout{grid-template-areas:"cover player" "note player";row-gap:20px;align-content:start}
+.cover-area{grid-area:cover;min-width:0}
+.right{grid-area:player}
+.liner-note{grid-area:note;min-width:0;align-self:start;border-top:1px solid var(--line);padding-top:21px;max-width:620px}
+.liner-note p{font-size:12px;font-weight:400;letter-spacing:-.005em;line-height:1.75;color:var(--muted);margin:0 0 13px}
+.liner-note p:last-child{margin-bottom:0}
+.liner-note .liner-intro{font-weight:500;color:var(--ink);font-size:14px;line-height:1.5;letter-spacing:-.02em}
+.album-credits{border-top:1px solid var(--line);padding:34px 0 34px}
+.credits-heading{margin:0 0 32px}
+.credits-inner{max-width:680px;margin-left:auto;text-align:right;display:grid;gap:24px}
+.credit{margin:0;max-width:100%}
+.credit-role,.credit-person{display:block}
+.credit-role{font-size:12px;line-height:1.3;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.credit-person{font-size:clamp(14px,1.75vw,19px);font-style:italic;font-weight:500;line-height:1.38;letter-spacing:-.035em;color:#c9c4bb;margin-top:3px}
+@media(max-width:780px){
+ .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"cover" "player" "note";row-gap:25px}
+ .liner-note{padding-top:21px;max-width:none}
+ .album-credits{padding:28px 0 30px}
+ .credits-inner{max-width:100%;gap:19px}
+ .credit-role{font-size:11px}
+ .credit-person{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -42,9 +66,29 @@
 <main class="page">
 <header class="top"><span class="wordmark">otrapersona.</span><span class="small">Música / enlaces</span></header>
 <div class="layout">
-<section aria-label="Portada"><div class="cover"><span id="fallback" class="fallback" hidden>Portada no disponible</span><img id="art" src="assets/portada.jpg" alt="Portada original de Otrapersona" width="1021" height="1021"><button id="coverPlay" class="cover-play" type="button" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div class="cover-caption small"><span>Otrapersona</span><span id="total">02 pistas</span></div></section>
+<section class="cover-area" aria-label="Portada"><div class="cover"><span id="fallback" class="fallback" hidden>Portada no disponible</span><img id="art" src="assets/portada-real.webp" alt="Portada real del disco de Otrapersona: ilustración de paisaje y tendido eléctrico vistos desde abajo" width="1400" height="1400"><button id="coverPlay" class="cover-play" type="button" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button></div><div class="cover-caption small"><span>Otrapersona</span><span id="total">02 pistas</span></div></section>
 <section class="right" aria-label="Música y plataformas"><p class="label kicker">Escucha directa</p><h1>otrapersona</h1><p class="sub">Disco completo / escucha continua</p><div class="label">Reproducción</div><p class="current" id="current">Cimiento</p><label class="sr" for="seek">Posición de la pista</label><input class="range" id="seek" type="range" min="0" max="100" step="0.1" value="0" disabled><div class="times"><span id="elapsed">0:00</span><span id="duration">4:33</span></div><div class="transport"><button class="control" id="prev" aria-label="Pista anterior" disabled><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><button class="control primary" id="play" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button class="control" id="next" aria-label="Pista siguiente" disabled><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button><button class="control repeat" id="repeat" type="button" aria-label="Repetir álbum" aria-pressed="true" title="Repetir álbum · activado"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></button></div><p id="status" class="status" role="status" aria-live="polite">Cargando reproductor…</p><h2 class="heading label"><span>Pistas</span><span id="trackCount">02</span></h2><ol class="tracks" id="tracks"></ol><section class="platforms" aria-labelledby="platformTitle"><p class="network-kick">Acompáñanos también en nuestras redes.</p><h2 id="platformTitle" class="heading label">Plataformas</h2><div class="links" id="links"></div><p class="links-note" id="linksNote">Enlaces próximamente.</p></section></section>
-</div><footer class="foot small"><span>© / ℗ Otrapersona y respectivos titulares</span><a href="./derechos.html" aria-label="Consultar derechos de autor y derechos conexos">Todos los derechos reservados ↗</a></footer>
+<aside class="liner-note" aria-label="Sobre este disco">
+<p class="liner-intro">Toda obra es también un archivo de las personas que la hicieron posible.</p>
+<p>Ninguna canción nace únicamente de quien la escribe. Nace también de las conversaciones compartidas, de los textos encontrados a tiempo, de los lugares recorridos, de las pérdidas y de quienes, por un instante o por una vida entera, dejaron una huella en nosotros.</p>
+<p>En alguna medida, este disco también les pertenece.</p>
+</aside>
+</div>
+<section class="album-credits" aria-labelledby="albumCreditsTitle">
+<h2 class="label credits-heading" id="albumCreditsTitle">Créditos</h2>
+<div class="credits-inner">
+<p class="credit"><strong class="credit-role">Grabaciones 2016</strong><em class="credit-person">Raúl Calderón en el living de la Perika, Conchalí.</em></p>
+<p class="credit"><strong class="credit-role">Grabaciones 2019</strong><em class="credit-person">Raúl Calderón en su home estudio, Puente Alto.</em></p>
+<p class="credit"><strong class="credit-role">Resto de las grabaciones</strong><em class="credit-person">Miguel González y Mauricio Vásquez en el estudio de la Asociación Cultural Domo Creativo, La Florida, entre 2024 y 2025.</em></p>
+<p class="credit"><strong class="credit-role">Mezclado y masterizado</strong><em class="credit-person">Mauricio Vásquez.</em></p>
+<p class="credit"><strong class="credit-role">Asistencia de producción</strong><em class="credit-person">Matías Zuleta.</em></p>
+<p class="credit"><strong class="credit-role">Dirección de arte y diseño gráfico</strong><em class="credit-person">Nicolás Rodríguez.</em></p>
+<p class="credit"><strong class="credit-role">Violín</strong><em class="credit-person">Camilo Lara Ponce</em></p>
+<p class="credit"><strong class="credit-role">Guitarra y voz</strong><em class="credit-person">Matías Zuleta</em></p>
+<p class="credit"><strong class="credit-role">Batería, ukelele, voz y sampleo</strong><em class="credit-person">Mauricio Vásquez.</em></p>
+</div>
+</section>
+<footer class="foot small"><span>© / ℗ Otrapersona y respectivos titulares</span><a href="./derechos.html" aria-label="Consultar derechos de autor y derechos conexos">Todos los derechos reservados ↗</a></footer>
 <p class="type-credit">Montserrat nace de los letreros del barrio porteño que lleva su nombre: memoria gráfica cotidiana, hecha de signos compartidos, donde la calle es cultura y patrimonio vivo. Elegimos esa mirada del barrio para acompañar este disco. <a href="https://github.com/JulietaUla/Montserrat" target="_blank" rel="noopener noreferrer">Julieta Ulanovsky · origen del proyecto ↗</a></p>
 <audio id="audio" preload="metadata" loop></audio>
 </main>
