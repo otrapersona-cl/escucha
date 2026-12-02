@@ -24,7 +24,7 @@ jobs:
         run: |
           python -m pip install --quiet Pillow
           python - <<'PY'
-          from PIL import Image
+          from PIL import Image, ImageOps
           from pathlib import Path
           source=Path('/tmp/otrapersona-pages')
           pages=sorted((p for p in source.rglob('*') if p.suffix.lower() in ('.png','.jpeg','.jpg')),key=lambda p: [int(x) if x.isdigit() else x.lower() for x in __import__('re').split(r'(\d+)',p.name)])
@@ -34,10 +34,14 @@ jobs:
           for i,p in enumerate(pages,1):
               with Image.open(p) as img:
                   img=img.convert('RGB')
-                  assert abs(img.width-img.height)<=2, f'Página {i} no cuadrada: {img.size}'
-                  if img.size!=(1200,1200):img=img.resize((1200,1200),Image.Resampling.LANCZOS)
-                  img.save(dest/f'page-{i:02d}.webp','WEBP',quality=90,method=6)
-          print('28 páginas publicadas, 1200x1200, WebP q90')
+                  ratio=abs(img.width-img.height)/max(img.width,img.height)
+                  assert ratio<=0.02, f'Página {i} demasiado alejada del formato cuadrado: {img.size}'
+                  # Acomodar la página completa al cuadrado, sin recortar ni deformar.
+                  # El margen de 4 px del PDF genera solo una franja de ~2 px.
+                  background=img.getpixel((0,0))
+                  square=ImageOps.pad(img,(1200,1200),method=Image.Resampling.LANCZOS,color=background,centering=(0.5,0.5))
+                  square.save(dest/f'page-{i:02d}.webp','WEBP',quality=90,method=6)
+          print('28 páginas preparadas, 1200x1200 sin distorsión, WebP q90')
           PY
       - name: Registrar actualización del poemario
         run: |
