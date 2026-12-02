@@ -1,25 +1,29 @@
 # Otrapersona — Derechos reservados
 
-**© Otrapersona y sus respectivos titulares. ℗ Respectivos titulares de las grabaciones. Todos los derechos reservados.**
+**© Otrapersona y respectivos titulares. ℗ Respectivos titulares de las grabaciones. Todos los derechos reservados.**
 
-## Alcance
+## Titularidad y alcance
 
-La reserva comprende las obras y grabaciones de «Cimiento» y «Cobijos de tierra», sus interpretaciones, la música y letras que correspondan, las imágenes de portada, la identidad visual y las copias o versiones de esos materiales, incluyendo:
+La obra musical y editorial Otrapersona, incluyendo las once pistas del álbum, sus composiciones, letras, interpretaciones, arreglos y grabaciones sonoras, así como el poemario, sus textos, ilustraciones, fotografías, portada, diseño editorial e identidad visual, está protegida por los derechos de autor y derechos conexos que correspondan, conforme a la Ley N.º 17.336 sobre Propiedad Intelectual de Chile y demás normativa aplicable.
 
-- `assets/stream/` (grabaciones en segmentos cifrados)
-- `assets/portada.jpg`
-- `assets/portada-512.jpg`
+Los derechos pertenecen a sus respectivos titulares. Los créditos identifican las contribuciones artísticas y técnicas, sin modificar la titularidad establecida por la ley, los acuerdos o las autorizaciones correspondientes.
 
-Asimismo comprende cualquier versión de los másteres o material artístico que se incorpore en adelante. Estos contenidos están excluidos de la declaración CC0 aplicable al código de Lab. La titularidad individual de los derechos queda determinada por los respectivos registros, contratos y legislación aplicable; esta nota no altera su distribución.
+## Acceso y escucha personal
 
-## Condiciones de acceso
+El acceso gratuito a esta publicación permite la escucha del álbum y la lectura y visualización personal del material editorial. Su disponibilidad pública no implica una renuncia a derechos ni una licencia general de reutilización.
 
-La página brinda acceso gratuito para escucha y visualización personal. No se concede por este aviso una licencia adicional para descargar con fines de redistribución, reproducir fuera de los actos técnicos necesarios para la escucha, republicar, transformar, explotar comercialmente ni utilizar el contenido para entrenamiento de sistemas de IA sin autorización expresa del titular correspondiente.
+## Reutilización de contenidos
 
-Se mantienen las excepciones legales y los permisos que resulten aplicables por las condiciones de GitHub o por grants válidamente otorgados anteriormente. La presencia de una URL pública no equivale por sí sola a autorización general para reutilización comercial o artística.
+Salvo autorización del titular correspondiente o cuando la legislación aplicable lo permita, no se autoriza la reproducción, distribución, republicación, comunicación pública, adaptación, sincronización audiovisual, explotación comercial ni incorporación de los contenidos a conjuntos de datos o procesos de entrenamiento de sistemas de inteligencia artificial.
 
-## Límites
+## Integridad y atribución
 
-Este aviso documenta la reserva de derechos, no implementa DRM ni impide técnicamente copiar archivos públicos. No certifica ni revoca permisos anteriores. Los registros de propiedad intelectual y los másteres deben conservarse de forma independiente. En caso de detectar una infracción, conservar evidencia y solicitar su retirada ante el servicio responsable por medio del titular o representante autorizado.
+Se deben respetar los derechos morales de autor, la atribución de las obras y su integridad, en los términos de la legislación aplicable.
 
-**All rights reserved by the respective rights holders.** Artistic content is excluded from CC0. No additional reuse permission is granted, subject to applicable law, platform terms, and previously valid grants.
+## Alcance de la reserva
+
+Esta reserva se refiere a los contenidos artísticos y editoriales, con independencia de las licencias que puedan corresponder al software utilizado para su publicación. No restringe las excepciones legales ni modifica autorizaciones previamente otorgadas de forma válida.
+
+## Nota técnica
+
+La reserva no constituye DRM ni impide técnicamente la copia. Las licencias de software se rigen por sus propios términos; se respetan las condiciones aplicables de la plataforma y las autorizaciones anteriores válidas.
