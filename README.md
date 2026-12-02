@@ -8,11 +8,19 @@ El sitio utiliza exclusivamente HLS cifrado, servido desde `assets/stream/`. Las
 
 ## Contenido
 
-- Cimiento (4:33) y Cobijos de tierra (3:38), en el orden de los archivos entregados. La versión pública es AAC estéreo de 256 kbps, segmentada y cifrada. Duración total aproximada: 8:11.
+- Disco completo de 11 pistas (35:27,9): intro, marginal, los nogales, cobijos de tierra, interludio I / antes de desaparecer, útil, interludio II / insomne, cimiento, interludio III / sobremesa, sin pausa y qué pretenden. Un único flujo continuo AAC 48 kHz estéreo 256 kbps, 266 segmentos HLS AES-128.
 - Portada original íntegra, con una versión cuadrada JPEG de 512 px para Media Session.
-- Completar los cuatro valores de links en album.json con URLs HTTPS. Mientras estén vacíos no hay navegación.
+- Bandcamp, Spotify e Instagram enlazados; YouTube queda pendiente. La configuración vive en `album.json`.
 - Se mantiene el archivo continuo y metadatos/tiempos por pista lógica. iOS puede ignorar la posición relativa o elegir sus propios controles.
 - El campo de álbum usa provisionalmente Otrapersona, sin inventar un título independiente.
+
+## Tipografía y edición
+
+La interfaz usa Montserrat, iniciada por Julieta Ulanovsky como recuperación de la memoria visual de letreros y carteles del barrio Montserrat de Buenos Aires. [Proyecto de la autora](https://github.com/JulietaUla/Montserrat) (SIL OFL). Los títulos respetan minúsculas e interludios con subtítulos en otra línea.
+
+## Cifrado
+
+HLS AES-128-CBC con IV derivado de la secuencia del segmento. La clave de 16 bytes se publica en `assets/stream/audio.key` para permitir la reproducción web: no es DRM ni existe una clave pública/privada. Los másteres MP3 y WAV no están en Git. Ver [HLS.md](./HLS.md).
 
 ## Repetición
 
