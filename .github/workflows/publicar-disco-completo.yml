@@ -15,10 +15,13 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar gdown
+      - name: Instalar FFmpeg y gdown
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
           python3 -m pip install --disable-pip-version-check --break-system-packages gdown==5.2.1
-          ffmpeg -version | head -1
+          command -v ffmpeg
+          command -v ffprobe
       - name: Descargar once fuentes a carpeta temporal
         shell: bash
         run: |
