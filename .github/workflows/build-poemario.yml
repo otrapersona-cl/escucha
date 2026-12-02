@@ -1,0 +1,56 @@
+name: Construir páginas del poemario
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-poemario.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar y extraer las páginas fieles al PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat book/_bundle/chunk_*.part > /tmp/otrapersona-poemario.zip
+          echo '4c1093de302cd99a4219c1c6e2579602e8f2be0094cc2d60252be4a7c210d11a  /tmp/otrapersona-poemario.zip' | sha256sum -c -
+          mkdir -p book/pages
+          unzip -q /tmp/otrapersona-poemario.zip -d /tmp/otrapersona-poemario
+          cp /tmp/otrapersona-poemario/pages/*.webp book/pages/
+          cp /tmp/otrapersona-poemario/manifest.json book/manifest.json
+          test "$(find book/pages -maxdepth 1 -name 'page-*.webp' -type f | wc -l)" -eq 28
+          test -s book/pages/page-01.webp
+          test -s book/pages/page-28.webp
+          file book/pages/page-01.webp
+      - name: Incorporar PageFlip 2.0.7 y licencia MIT
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          cd "$tmp"
+          npm pack page-flip@2.0.7 --silent
+          tar -xzf page-flip-2.0.7.tgz
+          BUNDLE="$(find package -name 'page-flip.browser.js' -type f | head -n 1)"
+          test -s "$BUNDLE"
+          mkdir -p "$GITHUB_WORKSPACE/book/vendor"
+          cp "$BUNDLE" "$GITHUB_WORKSPACE/book/vendor/page-flip.browser.js"
+          if test -f package/LICENSE; then
+            cp package/LICENSE "$GITHUB_WORKSPACE/book/vendor/LICENSE-PageFlip"
+          else
+            curl -fLsS 'https://raw.githubusercontent.com/Nodlik/StPageFlip/master/LICENSE' -o "$GITHUB_WORKSPACE/book/vendor/LICENSE-PageFlip"
+          fi
+      - name: Conservar únicamente páginas y motor local
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r book/_bundle
+          git add book/pages book/manifest.json book/vendor
+          git commit -m "feat(book): publicar 28 páginas WebP y PageFlip sin dependencias externas"
+          git push origin HEAD:main
