@@ -115,7 +115,9 @@
 @media(max-width:480px){.mini-player{gap:12px;min-height:64px;padding:8px 14px max(8px,env(safe-area-inset-bottom))}.mini-info{gap:7px;font-size:11px}.mini-close{width:44px;height:44px}}
 /* Esquina plegada: acceso táctil y de ratón, sin texto visible */
 .cover-book-corner{position:absolute;right:0;bottom:0;z-index:5;display:block;width:clamp(72px,7.5vw,104px);height:clamp(72px,7.5vw,104px);margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;filter:drop-shadow(-3px -3px 4px rgba(0,0,0,.42));touch-action:manipulation}
-.cover-book-corner{transform:translateX(var(--drag,0px));transition:transform .24s ease}.cover.dragging .cover-book-corner{transition:none}.cover-book-corner svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .2s ease;transform-origin:100% 100%}
+/* Portada y esquina comparten el mismo desplazamiento y la misma curva de retorno. */
+.cover #art,.cover-book-corner{transform:translate3d(var(--drag,0px),0,0);transition:transform .24s ease}
+.cover.dragging #art,.cover.dragging .cover-book-corner{transition:none}.cover-book-corner svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .2s ease;transform-origin:100% 100%}
 .cover-book-corner .fold-paper{fill:#d9d0bd;stroke:#f0e9db;stroke-width:1}
 .cover-book-corner .fold-edge{fill:none;stroke:#675d51;stroke-width:1.1;opacity:.75}
 .cover-book-corner .fold-shadow{fill:#000;opacity:.12}
