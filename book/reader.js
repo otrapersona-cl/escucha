@@ -34,7 +34,7 @@ function init(){
    usePortrait:false,autoSize:false,showCover:true,mobileScrollSupport:false,swipeDistance:32,
    clickEventForward:false,useMouseEvents:false,startZIndex:1
   });
-  book.on('flip',updateIndicator);
+  book.on('flip',()=>{updateIndicator();if(tableScale>1)tableTransform()});
   book.on('changeOrientation',()=>requestAnimationFrame(updateIndicator));
   book.on('init',()=>{ $('loading').hidden=true;updateIndicator() });
   book.loadFromImages(pageImages);
@@ -54,7 +54,8 @@ function init(){
  }
 }
 function flip(delta){
- if(!book||tableScale>1||gesturePinch)return;
+ if(!book||gesturePinch)return;
+ if(tableScale>1){if(delta>0)book.turnToNextPage();else book.turnToPrevPage();tableTransform();detail.classList.remove('turning');void detail.offsetWidth;detail.classList.add('turning');updateIndicator();return;}
  if(delta>0)book.flipNext('bottom');else book.flipPrev('bottom');
 }
 function closeReader(){
@@ -63,7 +64,7 @@ function closeReader(){
  else location.href='../';
 }
 function setZoom(value){
- scale=clamp(value,1,3.5);
+ scale=clamp(value,1,5);
  if(scale===1){offsetX=0;offsetY=0}
  const viewport=$('zoomWindow').getBoundingClientRect();
  const maxX=(scale-1)*viewport.width/2;
@@ -134,13 +135,13 @@ window.addEventListener('resize',()=>{if(!overlay.hidden)setZoom(scale);updateIn
 // Direct pinch on the physical spread; the same PageFlip canvas stays in place.
 const zone=$('bookZone'), surface=$('flipbook'), detail=$('detailSpread');
 let tableScale=1,tx=0,ty=0,previousDistance=0,previousCenter=null;
-const fingers=new Map();let gesturePinch=false,firstPoint=null;
-function tableTransform(){const r=zone.getBoundingClientRect();tx=clamp(tx,-r.width*(tableScale-1)/2,r.width*(tableScale-1)/2);ty=clamp(ty,-r.height*(tableScale-1)/2,r.height*(tableScale-1)/2);const idx=currentIndex();if(tableScale>1){if(detail.dataset.index!==String(idx)){detail.replaceChildren();const single=idx===0||idx===TOTAL-1;detail.classList.toggle('single',single);for(const i of single?[idx]:[idx,idx+1]){const im=new Image();im.src=imageUrl(i);im.alt='Página '+(i+1);detail.append(im)}detail.dataset.index=String(idx)}detail.hidden=false;surface.style.visibility='hidden';detail.style.transform=`translate(${tx}px,${ty}px) scale(${tableScale})`;}else{detail.hidden=true;surface.style.visibility='visible';} $('prev').disabled=tableScale>1||idx===0;$('next').disabled=tableScale>1||idx===TOTAL-1;}
+const fingers=new Map();let gesturePinch=false,firstPoint=null,edgeTurn=false;
+function tableTransform(){const r=zone.getBoundingClientRect();tx=clamp(tx,-r.width*(tableScale-1)/2,r.width*(tableScale-1)/2);ty=clamp(ty,-r.height*(tableScale-1)/2,r.height*(tableScale-1)/2);const idx=currentIndex();if(tableScale>1){if(detail.dataset.index!==String(idx)){detail.replaceChildren();const single=idx===0||idx===TOTAL-1;detail.classList.toggle('single',single);for(const i of single?[idx]:[idx,idx+1]){const im=new Image();im.src=imageUrl(i);im.alt='Página '+(i+1);detail.append(im)}detail.dataset.index=String(idx)}detail.hidden=false;surface.style.visibility='hidden';detail.style.transform=`translate(${tx}px,${ty}px) scale(${tableScale})`;}else{detail.hidden=true;surface.style.visibility='visible';} $('prev').disabled=idx===0;$('next').disabled=idx===TOTAL-1;}
 function pair(){const p=[...fingers.values()];return {distance:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}}
-zone.addEventListener('pointerdown',e=>{if(!fingers.size){gesturePinch=false;firstPoint={x:e.clientX,y:e.clientY};}fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{zone.setPointerCapture(e.pointerId)}catch{};if(fingers.size===2){gesturePinch=true;const p=pair();previousDistance=p.distance;previousCenter=p;}});
-zone.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;e.preventDefault();const old=fingers.get(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fingers.size===2){const p=pair();if(previousDistance>0)tableScale=clamp(tableScale*p.distance/previousDistance,1,3.5);if(previousCenter){tx+=p.x-previousCenter.x;ty+=p.y-previousCenter.y}previousDistance=p.distance;previousCenter=p;tableTransform()}else if(tableScale>1){tx+=e.clientX-old.x;ty+=e.clientY-old.y;tableTransform()}});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(event,e=>{if(!fingers.has(e.pointerId))return;fingers.delete(e.pointerId);if(fingers.size<2){previousDistance=0;previousCenter=null}if(!fingers.size){const canFlip=event==='pointerup'&&!gesturePinch&&tableScale===1&&firstPoint;gesturePinch=false;if(canFlip){const dx=e.clientX-firstPoint.x,dy=e.clientY-firstPoint.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)flip(dx<0?1:-1)}firstPoint=null}});
-zone.addEventListener('wheel',e=>{e.preventDefault();tableScale=clamp(tableScale*(e.deltaY<0?1.12:.89),1,3.5);tableTransform()},{passive:false});
+zone.addEventListener('pointerdown',e=>{if(!fingers.size){gesturePinch=false;firstPoint={x:e.clientX,y:e.clientY};const r=zone.getBoundingClientRect();const edge=Math.min(64,r.width*.18);edgeTurn=e.clientX-r.left<edge||r.right-e.clientX<edge;}fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{zone.setPointerCapture(e.pointerId)}catch{};if(fingers.size===2){gesturePinch=true;const p=pair();previousDistance=p.distance;previousCenter=p;}});
+zone.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;e.preventDefault();const old=fingers.get(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fingers.size===2){const p=pair();if(previousDistance>0)tableScale=clamp(tableScale*p.distance/previousDistance,1,5);if(previousCenter){tx+=p.x-previousCenter.x;ty+=p.y-previousCenter.y}previousDistance=p.distance;previousCenter=p;tableTransform()}else if(tableScale>1&&!edgeTurn&&!gesturePinch){tx+=e.clientX-old.x;ty+=e.clientY-old.y;tableTransform()}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(event,e=>{if(!fingers.has(e.pointerId))return;fingers.delete(e.pointerId);if(fingers.size<2){previousDistance=0;previousCenter=null}if(!fingers.size){const canFlip=event==='pointerup'&&!gesturePinch&&(tableScale===1||edgeTurn)&&firstPoint;gesturePinch=false;if(canFlip){const dx=e.clientX-firstPoint.x,dy=e.clientY-firstPoint.y;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)flip(dx<0?1:-1)}firstPoint=null}});
+zone.addEventListener('wheel',e=>{e.preventDefault();tableScale=clamp(tableScale*(e.deltaY<0?1.12:.89),1,5);tableTransform()},{passive:false});
 zone.addEventListener('dblclick',()=>{tableScale=tableScale>1?1:2;tableTransform()});
 init();
 })();
