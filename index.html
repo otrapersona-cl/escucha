@@ -172,7 +172,7 @@ function savePlayback(force=false){
  try{sessionStorage.setItem(checkpointKey,JSON.stringify({time:a.currentTime,playing:!a.paused&&!a.ended,savedAt:Date.now()}))}catch{}
 }
 function restorePlayback(){
- if(restoredPlayback||!ready())return;
+ if(restoredPlayback||!sourceReady||!ready())return;
  if(!pendingPlayback){restoredPlayback=true;return}
  const snapshot=pendingPlayback,target=Math.max(0,Math.min(snapshot.time,Math.max(0,a.duration-.25)));
  try{a.currentTime=target}catch{return}
