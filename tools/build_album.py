@@ -58,6 +58,8 @@ def main(folder):
     "(01.mp3, 02.mp3, 03.mp3, 04.wav, 05.mp3 ... 11.mp3). "
     "Las marcas de pista se calculan con ffprobe y pueden presentar leves "
     "diferencias por priming/decodificación de los formatos fuente.\n")
+  # FFmpeg emits a fixed explicit IV; rotate the key and use sequence IVs instead.
+  subprocess.run([sys.executable,str(ROOT/"tools/reencrypt_iv.py")],check=True)
   print("SUCCESS",len(segments),"AES segments",duration,"seconds")
 if __name__=="__main__":
  if len(sys.argv)!=2:raise SystemExit("Usage: build_album.py folder")
