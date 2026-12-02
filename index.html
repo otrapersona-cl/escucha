@@ -129,6 +129,13 @@
 .scroll-player{position:fixed;z-index:40;top:0;left:0;right:0;background:#1b1a18;border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 0 0;transform:translateY(-110%);visibility:hidden;transition:transform .22s ease,visibility .22s;box-shadow:0 4px 18px #0005}.scroll-player.visible{transform:translateY(0);visibility:visible}.scroll-player-inner{max-width:1350px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px clamp(14px,5vw,76px)}.scroll-player .control{width:44px;height:44px;flex:none;background:transparent}.scroll-art{width:44px;height:44px;object-fit:cover;flex:none}.scroll-info{flex:1;min-width:0;display:grid;gap:5px}.scroll-title{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scroll-player progress{appearance:none;width:100%;height:3px;border:0;background:var(--line);accent-color:var(--ochre)}.scroll-player progress::-webkit-progress-bar{background:var(--line)}.scroll-player progress::-webkit-progress-value{background:var(--ochre)}.scroll-player progress::-moz-progress-bar{background:var(--ochre)}.scroll-player .icon{width:19px;height:19px}@media(max-width:380px){.scroll-player-inner{gap:5px}.scroll-art{width:36px;height:36px}}@media(prefers-reduced-motion:reduce){.scroll-player{transition:none}}
 </style>
 <style>.rights-dialog{box-sizing:border-box;width:min(720px,calc(100% - 32px));max-height:85dvh;margin:auto;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);overflow:auto}.rights-dialog::backdrop{background:#000b}.rights-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 22px}.rights-head button{background:none;border:0;color:var(--ink);font-size:26px;min-width:44px;min-height:44px}.rights-copy{padding:24px;line-height:1.65;font-size:13px}.rights-copy h1{font-size:clamp(30px,6vw,48px)}.rights-copy h2{font-size:16px;font-weight:500}.rights-copy p{color:var(--muted)}.rights-copy a{color:var(--ochre);text-decoration:underline}</style>
+<style id="resume-prompt-style">
+#status .resume-prompt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:2px 0;border:0;background:transparent;color:var(--ochre);font:inherit;font-weight:500;line-height:1.5;letter-spacing:.01em;text-decoration:none;cursor:pointer}
+#status .resume-prompt svg{display:block;flex:none;width:1em;height:1em;fill:currentColor;animation:resume-play-blink 1.2s ease-in-out infinite}
+#status .resume-prompt:hover{color:var(--ink)}
+@keyframes resume-play-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#status .resume-prompt svg{animation:none}}
+</style>
 <style id="book-player-desktop-fix">
 /* Estilos al final de la cascada: barra del visor independiente del diseño mobile */
 #bookDialog[open]{overflow:hidden;background:#10100f;color:#efeee9}
@@ -209,6 +216,11 @@ function savePlayback(force=false){
  lastSavedSecond=second;
  try{sessionStorage.setItem(checkpointKey,JSON.stringify({time:a.currentTime,playing:playbackIntent&&!a.ended,savedAt:Date.now()}))}catch{}
 }
+$('status').addEventListener('click',event=>{
+ if(!event.target.closest('.resume-prompt'))return;
+ playbackIntent=true;
+ void play();
+});
 let resumePending=false, resumeAttempted=false;
 function attemptRestoredPlay(){
  if(!resumePending||!sourceReady||!ready()||a.seeking||!a.paused||resumeAttempted)return;
@@ -220,7 +232,7 @@ function attemptRestoredPlay(){
    resumeAttempted=false;
    if(error?.name==='NotAllowedError'){
      resumePending=false;
-     $('status').textContent='Posición recuperada · reproducción automática bloqueada por el navegador';
+     $('status').innerHTML='<button class="resume-prompt" type="button" aria-label="Haz clic para seguir escuchando"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5a1 1 0 0 1 1.5-.86l10 7a1 1 0 0 1 0 1.72l-10 7A1 1 0 0 1 8 19z"/></svg><span>haz clic para seguir escuchando</span></button>';
    }else{
      $('status').textContent='Preparando reproducción…';
    }
