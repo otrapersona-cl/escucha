@@ -3,15 +3,54 @@
   "album": "Otrapersona",
   "cover": "./assets/portada.jpg",
   "mediaArtwork": "./assets/portada-512.jpg",
-  "duration": 491.833469,
+  "duration": 2127.899333,
   "tracks": [
     {
-      "title": "Cimiento",
-      "start": 0
+      "title": "intro",
+      "start": 0.0
     },
     {
-      "title": "Cobijos de tierra",
-      "start": 273.502041
+      "title": "marginal",
+      "start": 97.097075
+    },
+    {
+      "title": "los nogales",
+      "start": 498.931383
+    },
+    {
+      "title": "cobijos de tierra",
+      "start": 527.139115
+    },
+    {
+      "title": "interludio I",
+      "start": 735.139115,
+      "subtitle": "antes de desaparecer"
+    },
+    {
+      "title": "útil",
+      "start": 845.067482
+    },
+    {
+      "title": "interludio II",
+      "start": 1026.567482,
+      "subtitle": "insomne"
+    },
+    {
+      "title": "cimiento",
+      "start": 1174.760589
+    },
+    {
+      "title": "interludio III",
+      "start": 1448.21043,
+      "subtitle": "sobremesa"
+    },
+    {
+      "title": "sin pausa",
+      "start": 1538.877913
+    },
+    {
+      "title": "qué pretenden",
+      "start": 1796.377913
     }
   ],
   "links": {
