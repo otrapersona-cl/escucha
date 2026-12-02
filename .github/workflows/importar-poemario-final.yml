@@ -43,6 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add book/pages
           if ! git diff --cached --quiet; then
             git commit -m "content(book): sustituir las 28 páginas por el poemario final"
