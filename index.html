@@ -97,7 +97,7 @@
 } /* cierra @media(max-width:480px); lengüeta visible a cualquier ancho */
 /* Esquina plegada: acceso táctil y de ratón, sin texto visible */
 .cover-book-corner{position:absolute;right:0;bottom:0;z-index:5;display:block;width:clamp(72px,7.5vw,104px);height:clamp(72px,7.5vw,104px);margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;filter:drop-shadow(-3px -3px 4px rgba(0,0,0,.42));touch-action:manipulation}
-.cover-book-corner svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .2s ease;transform-origin:100% 100%}
+.cover-book-corner{transform:translateX(var(--drag,0px));transition:transform .24s ease}.cover.dragging .cover-book-corner{transition:none}.cover-book-corner svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .2s ease;transform-origin:100% 100%}
 .cover-book-corner .fold-paper{fill:#d9d0bd;stroke:#f0e9db;stroke-width:1}
 .cover-book-corner .fold-edge{fill:none;stroke:#675d51;stroke-width:1.1;opacity:.75}
 .cover-book-corner .fold-shadow{fill:#000;opacity:.12}
@@ -114,7 +114,7 @@
 <div id="scrollPlayer" class="scroll-player" inert aria-hidden="true"><div class="scroll-player-inner"><img class="scroll-art" src="assets/portada-real.webp" alt=""><button id="scrollPrev" class="control" aria-label="Pista anterior" disabled><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><button id="scrollPlay" class="control" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="scroll-info"><span id="scrollTitle" class="scroll-title">otrapersona</span><progress id="scrollProgress" max="1" value="0" aria-label="Progreso de la pista"></progress></div><button id="scrollNext" class="control" aria-label="Pista siguiente" disabled><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div></div><main class="page">
 <header class="top"><span class="wordmark">otrapersona.</span><span class="small">Música / enlaces</span></header>
 <div class="layout">
-<section class="cover-area" aria-label="Portada"><div class="cover"><span id="fallback" class="fallback" hidden>Portada no disponible</span><img id="art" src="assets/portada-real.webp" alt="Portada real del disco de Otrapersona: ilustración de paisaje y tendido eléctrico vistos desde abajo" width="1400" height="1400"><button id="coverPlay" class="cover-play" type="button" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button id="openBookCorner" class="cover-book-corner" type="button" aria-label="Abrir librillo del disco" title="Abrir librillo"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="fold-shadow" d="M100 0 L0 100 L100 100 Z"/><path class="fold-paper" d="M100 4 Q77 42 4 100 L100 100 Z"/><path class="fold-edge" d="M100 4 Q77 42 4 100"/><path class="fold-mark" d="M67 71 H86 M78 63 L86 71 L78 79"/></svg></button></div><div class="cover-caption small"><span>Otrapersona </span><span id="total">02 pistas</span></div></section>
+<section class="cover-area" aria-label="Portada"><div class="cover"><span id="fallback" class="fallback" hidden>Portada no disponible</span><img id="art" src="assets/portada-real.webp" alt="Portada real del disco de Otrapersona: ilustración de paisaje y tendido eléctrico vistos desde abajo" width="1400" height="1400"><button id="coverPlay" class="cover-play" type="button" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button id="openBookCorner" class="cover-book-corner" type="button" aria-label="Abrir librillo del disco" title="Abrir librillo"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="fold-shadow" d="M100 0 L0 100 L100 100 Z"/><path class="fold-paper" d="M100 4 Q77 42 4 100 L100 100 Z"/><path class="fold-edge" d="M100 4 Q77 42 4 100"/><path class="fold-mark" d="M86 71 H67 M75 63 L67 71 L75 79"/></svg></button></div><div class="cover-caption small"><span>Otrapersona </span><span id="total">02 pistas</span></div></section>
 <section class="right" aria-label="Música y plataformas"><p class="label kicker">Escucha directa</p><h1>otrapersona</h1><p class="sub">Disco completo / escucha continua</p><div class="label">Reproducción</div><p class="current" id="current">Cimiento</p><label class="sr" for="seek">Posición de la pista</label><input class="range" id="seek" type="range" min="0" max="100" step="0.1" value="0" disabled><div class="times"><span id="elapsed">0:00</span><span id="duration">4:33</span></div><div class="transport"><button class="control" id="prev" aria-label="Pista anterior" disabled><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><button class="control primary" id="play" aria-label="Reproducir" disabled><svg class="icon play-icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#i-pause"/></svg></button><button class="control" id="next" aria-label="Pista siguiente" disabled><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button><button class="control repeat" id="repeat" type="button" aria-label="Repetir álbum" aria-pressed="true" title="Repetir álbum · activado"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></button></div><p id="status" class="status" role="status" aria-live="polite">Cargando reproductor…</p><h2 class="heading label"><span>Pistas</span><span id="trackCount">02</span></h2><ol class="tracks" id="tracks"></ol><section class="platforms" aria-labelledby="platformTitle"><p class="network-kick">Acompáñanos también en nuestras redes.</p><h2 id="platformTitle" class="heading label">Plataformas</h2><div class="links" id="links"></div><p class="links-note" id="linksNote">Enlaces próximamente.</p></section></section>
 <aside class="liner-note" aria-label="Sobre este disco">
 <p class="liner-intro">Toda obra es también un archivo de las personas que la hicieron posible.</p>
@@ -160,7 +160,7 @@ const fmt=t=>{t=Math.max(0,Math.floor(Number(t)||0));return Math.floor(t/60)+':'
 const ready=()=>a.readyState>=1&&Number.isFinite(a.duration)&&a.duration>0;
 /* Estado de reproducción, limitado a la pestaña y a 24 horas */
 const checkpointKey='otrapersona.playback.v1';
-let restoredPlayback=false, pendingPlayback=null, lastSavedSecond=-1;
+let restoredPlayback=false, pendingPlayback=null, lastSavedSecond=-1, playbackIntent=false;
 try{
  const snapshot=JSON.parse(sessionStorage.getItem(checkpointKey)||'null');
  if(snapshot&&Number.isFinite(snapshot.time)&&snapshot.time>=0&&snapshot.time<86400&&Date.now()-snapshot.savedAt<86400000)pendingPlayback=snapshot;
@@ -170,16 +170,30 @@ function savePlayback(force=false){
  const second=Math.floor(a.currentTime);
  if(!force&&second===lastSavedSecond)return;
  lastSavedSecond=second;
- try{sessionStorage.setItem(checkpointKey,JSON.stringify({time:a.currentTime,playing:!a.paused&&!a.ended,savedAt:Date.now()}))}catch{}
+ try{sessionStorage.setItem(checkpointKey,JSON.stringify({time:a.currentTime,playing:playbackIntent&&!a.ended,savedAt:Date.now()}))}catch{}
 }
 function restorePlayback(){
  if(restoredPlayback||!sourceReady||!ready())return;
  if(!pendingPlayback){restoredPlayback=true;return}
  const snapshot=pendingPlayback,target=Math.max(0,Math.min(snapshot.time,Math.max(0,a.duration-.25)));
+ playbackIntent=!!snapshot.playing;
  try{a.currentTime=target}catch{return}
  restoredPlayback=true;pendingPlayback=null;state();
  if(snapshot.playing){
-   void play().then(()=>{if(a.paused)$('status').textContent='Posición recuperada. Pulsa reproducir para continuar.'});
+   // Un seek antes del play evita empezar en 0 en HLS mientras se recupera la posición.
+   const resume=()=>{
+     if(!a.paused)return;
+     void a.play().then(()=>{
+       $('status').textContent='Reproduciendo';state();
+     }).catch(error=>{
+       $('status').textContent=error?.name==='NotAllowedError'
+         ?'Posición recuperada. El navegador requiere pulsar reproducir.'
+         :'No se pudo reanudar automáticamente. Pulsa reproducir.';
+       state();
+     });
+   };
+   if(a.seeking)a.addEventListener('seeked',resume,{once:true});
+   else resume();
  }else $('status').textContent='Posición recuperada';
 }
 
@@ -247,8 +261,8 @@ $('linksNote').hidden=true;const art=$('art');art.src=cfg.cover;art.alt='Portada
 $('scrollPrev').addEventListener('click',()=>{interaction('previous','scrollPrev');previous()});$('scrollNext').addEventListener('click',()=>{interaction('next','scrollNext');next()});(()=>{const bar=$('scrollPlayer'),anchor=document.querySelector('.transport');let queued=false;function update(){queued=false;const show=anchor.getBoundingClientRect().bottom<0;bar.classList.toggle('visible',show);bar.inert=!show;bar.setAttribute('aria-hidden',String(!show))}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);new ResizeObserver(schedule).observe(document.querySelector('.layout'));update()})();initRepeat();$('repeat').addEventListener('click',()=>{setRepeat(!a.loop);interaction('repeat','repeat',{repeat_enabled:String(a.loop)})});
 for(const btn of toggles)btn.addEventListener('click',()=>{interaction(a.paused||a.ended?'play':'pause',btn.id);toggle()});$('prev').addEventListener('click',()=>{interaction('previous','prev');previous()});$('next').addEventListener('click',()=>{interaction('next','next');next()});seek.addEventListener('input',()=>{if(scrub===null)scrub=index;const t=Number(seek.value),b=bounds(scrub);$('elapsed').textContent=fmt(t);seek.style.setProperty('--progress',(b.duration?100*t/b.duration:0)+'%')});seek.addEventListener('change',()=>{const i=scrub??index;scrub=null;interaction('seek','seek',{seek_seconds:Math.round(Number(seek.value))});relativeSeek(Number(seek.value),i)});seek.addEventListener('pointercancel',()=>{scrub=null;state()});$('art').addEventListener('error',()=>{$('art').hidden=true;$('fallback').hidden=false});for(const e of ['loadedmetadata','durationchange','timeupdate','seeked','play','ratechange'])a.addEventListener(e,state);a.addEventListener('loadedmetadata',()=>{if(!starting&&a.paused)$('status').textContent='Listo para escuchar'});a.addEventListener('playing',()=>{session();metadata();state()});a.addEventListener('pause',()=>{if(!a.ended)$('status').textContent='Pausado';state()});a.addEventListener('ended',()=>{if(a.loop&&sourceReady&&ready()){a.currentTime=0;scrub=null;state();void play();return;}$('status').textContent='Fin de la reproducción';state()});a.addEventListener('error',()=>{$('status').textContent='Audio no disponible. Comprueba la publicación del archivo.';state()});document.addEventListener('visibilitychange',()=>{state();savePlayback(true)});
 a.addEventListener('timeupdate',()=>savePlayback());
-a.addEventListener('pause',()=>savePlayback(true));
-a.addEventListener('play',()=>savePlayback(true));
+a.addEventListener('pause',()=>{if(!document.hidden)playbackIntent=false;savePlayback(true)});
+a.addEventListener('play',()=>{playbackIntent=true;savePlayback(true)});
 a.addEventListener('seeked',()=>savePlayback(true));
 a.addEventListener('loadedmetadata',restorePlayback);
 a.addEventListener('canplay',restorePlayback);
@@ -287,7 +301,7 @@ async function attachSource(){
  };
  const close=()=>{if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}};
  $('closeBook').addEventListener('click',close);
- $('openBookCorner').addEventListener('click',()=>open('page_corner'));
+ $('openBookCorner').addEventListener('click',e=>{if(Date.now()-lastSwipe<450){e.preventDefault();return}open('page_corner')});
  window.addEventListener('message',e=>{
    if(e.origin!==location.origin||e.source!==frame.contentWindow||!dialog.open)return;
    if(e.data?.type==='otrapersona:close-poemario')close();
@@ -295,10 +309,10 @@ async function attachSource(){
      measure('poemario_page',{book_page:e.data.page});
    }
  });
- let start=null;
+ let start=null,lastSwipe=0;
  const reset=()=>{cover.classList.remove('dragging');cover.style.setProperty('--drag','0px');start=null};
  cover.addEventListener('pointerdown',e=>{
-   if(e.target.closest('#coverPlay, #openBookCorner')){start=null;return}
+   if(e.target.closest('#coverPlay')){start=null;return}
    cover.classList.remove('hint');cover.classList.add('dragging');start={x:e.clientX,y:e.clientY,t:Date.now()};try{cover.setPointerCapture(e.pointerId)}catch{};
  });
  cover.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>Math.abs(dy))cover.style.setProperty('--drag',Math.min(0,dx)+'px')});
@@ -306,7 +320,7 @@ async function attachSource(){
    if(!start)return;
    const dx=e.clientX-start.x,dy=e.clientY-start.y;
    if(dx<-Math.min(90,cover.clientWidth*.22)&&-dx>Math.abs(dy)*1.35){
-     e.preventDefault();open();
+     lastSwipe=Date.now();e.preventDefault();open();
    }
    else if(Math.abs(dx)<10&&Math.abs(dy)<10){cover.classList.remove('hint');void cover.offsetWidth;cover.classList.add('hint')}
    reset();
