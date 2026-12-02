@@ -72,12 +72,14 @@ const server=http.createServer((req,res)=>{
   main.on('pageerror',e=>errors.push('main: '+e.message));
   await main.goto(address+'/',{waitUntil:'domcontentloaded'});
   const before=await main.locator('#audio').count();
-  await main.locator('#openBook').click();
+  assert.equal(await main.locator('#openBook').count(),0);
+  await main.locator('.cover').evaluate(el=>{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:350,clientY:230,pointerId:8}));el.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:230,clientY:231,pointerId:8}));});
   assert.ok(await main.locator('#bookDialog').evaluate(el=>el.open));
   const bookFrame=main.frameLocator('#bookFrame');
   await bookFrame.locator('#pageNumber').waitFor({timeout:15000});
   assert.equal(await main.locator('#audio').count(),before,'Audio DOM node lost');
-  await bookFrame.locator('#closeReader').click();
+  assert.ok(await main.locator('#miniPlay').isVisible());
+  await main.locator('#closeBook').click();
   await main.waitForFunction(()=>!document.getElementById('bookDialog').open,{timeout:10000});
   // The swipe on the artwork (not on the center Play) must also open the reader.
   await main.locator('.cover').evaluate(el=>{

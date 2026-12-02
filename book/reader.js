@@ -131,5 +131,16 @@ window.addEventListener('keydown',e=>{
  if(!overlay.hidden&&e.key==='-'){e.preventDefault();setZoom(scale-.3)}
 });
 window.addEventListener('resize',()=>{if(!overlay.hidden)setZoom(scale);updateIndicator()});
+// Direct pinch on the physical spread; the same PageFlip canvas stays in place.
+const zone=$('bookZone'), surface=$('flipbook');
+let tableScale=1,tx=0,ty=0,previousDistance=0,previousCenter=null;
+const fingers=new Map();
+function tableTransform(){const r=zone.getBoundingClientRect();tx=clamp(tx,-r.width*(tableScale-1)/2,r.width*(tableScale-1)/2);ty=clamp(ty,-r.height*(tableScale-1)/2,r.height*(tableScale-1)/2);surface.style.transform=`translate(${tx}px,${ty}px) scale(${tableScale})`;}
+function pair(){const p=[...fingers.values()];return {distance:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}}
+zone.addEventListener('pointerdown',e=>{fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fingers.size===2){const p=pair();previousDistance=p.distance;previousCenter=p;}if(fingers.size>1||tableScale>1){e.stopPropagation();try{zone.setPointerCapture(e.pointerId)}catch{}}},true);
+zone.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;const old=fingers.get(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fingers.size===2){e.preventDefault();e.stopPropagation();const p=pair();if(previousDistance>0)tableScale=clamp(tableScale*p.distance/previousDistance,1,3.5);if(previousCenter){tx+=p.x-previousCenter.x;ty+=p.y-previousCenter.y}previousDistance=p.distance;previousCenter=p;tableTransform()}else if(tableScale>1){e.preventDefault();e.stopPropagation();tx+=e.clientX-old.x;ty+=e.clientY-old.y;tableTransform()}},true);
+for(const event of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(event,e=>{fingers.delete(e.pointerId);if(fingers.size<2){previousDistance=0;previousCenter=null}},true);
+zone.addEventListener('wheel',e=>{e.preventDefault();tableScale=clamp(tableScale*(e.deltaY<0?1.12:.89),1,3.5);tableTransform()},{passive:false});
+zone.addEventListener('dblclick',()=>{tableScale=tableScale>1?1:2;tableTransform()});
 init();
 })();

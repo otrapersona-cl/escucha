@@ -34,6 +34,6 @@ El contenido musical y gráfico está excluido de CC0. [Todos los derechos reser
 
 ## Poemario interactivo
 
-El visor de [28 páginas del poemario](https://otrapersona-cl.github.io/escucha/book/) se abre desde la portada mediante deslizamiento horizontal o el botón **Poemario**. Portada inicial y contraportada final individuales; páginas interiores enfrentadas en escritorio (2–3, 4–5, …, 26–27) y los mismos pliegos enfrentados en móvil, con ampliación individual para leer. Incluye paso animado de hoja, botones, teclado, zoom, gesto de pinza y fallbacks. El reproductor sigue sonando en el mismo documento mientras el lector se muestra como diálogo.
+El visor de [28 páginas del poemario](https://otrapersona-cl.github.io/escucha/book/) se abre desde la portada exclusivamente mediante deslizamiento horizontal. Portada inicial y contraportada final individuales; páginas interiores enfrentadas en escritorio (2–3, 4–5, …, 26–27) y los mismos pliegos enfrentados en móvil, con ampliación individual para leer. Incluye paso animado de hoja, botones, teclado, zoom, gesto de pinza y fallbacks. El gesto inicia el audio si está detenido y muestra un minirreproductor inferior. El lector presenta una mesa oscura y permite ampliar el pliego directamente con pinza o rueda.
 
 Páginas WebP 1200 × 1200 derivadas directamente del archivo suministrado, sin remaquetación. Motor StPageFlip 2.0.7 de licencia MIT alojado localmente. [Documentación del visor](./book/README.md).
