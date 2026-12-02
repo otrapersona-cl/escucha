@@ -1,0 +1,50 @@
+name: Importar poemario final (28 páginas)
+on:
+  push:
+    paths:
+      - '.github/workflows/importar-poemario-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Descargar páginas del PDF final exportadas por Acrobat
+        env:
+          SOURCE_ZIP: https://to.adobe.com/VVo4TmsVxoJpclCRYWeq1fZxcbzX
+        run: |
+          mkdir -p /tmp/otrapersona-pages
+          curl --fail --location --retry 3 "$SOURCE_ZIP" --output /tmp/otrapersona-pages.zip
+          unzip -q /tmp/otrapersona-pages.zip -d /tmp/otrapersona-pages
+      - name: Convertir las 28 páginas a WebP cuadrado (1200px)
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          source=Path('/tmp/otrapersona-pages')
+          pages=sorted((p for p in source.rglob('*') if p.suffix.lower() in ('.png','.jpeg','.jpg')),key=lambda p: [int(x) if x.isdigit() else x.lower() for x in __import__('re').split(r'(\d+)',p.name)])
+          assert len(pages)==28, f'Esperadas 28 páginas, recibidas {len(pages)}: {pages}'
+          dest=Path('book/pages')
+          dest.mkdir(parents=True,exist_ok=True)
+          for i,p in enumerate(pages,1):
+              with Image.open(p) as img:
+                  img=img.convert('RGB')
+                  assert abs(img.width-img.height)<=2, f'Página {i} no cuadrada: {img.size}'
+                  if img.size!=(1200,1200):img=img.resize((1200,1200),Image.Resampling.LANCZOS)
+                  img.save(dest/f'page-{i:02d}.webp','WEBP',quality=90,method=6)
+          print('28 páginas publicadas, 1200x1200, WebP q90')
+          PY
+      - name: Registrar actualización del poemario
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add book/pages
+          if ! git diff --cached --quiet; then
+            git commit -m "content(book): sustituir las 28 páginas por el poemario final"
+            git push
+          fi
