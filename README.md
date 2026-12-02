@@ -37,3 +37,30 @@ El contenido musical y gráfico está excluido de CC0. [Todos los derechos reser
 El visor de [28 páginas del poemario](https://otrapersona-cl.github.io/escucha/book/) se abre desde la portada exclusivamente mediante deslizamiento horizontal. Portada inicial y contraportada final individuales; páginas interiores enfrentadas en escritorio (2–3, 4–5, …, 26–27) y los mismos pliegos enfrentados en móvil, con ampliación individual para leer. Incluye paso animado de hoja, botones, teclado, zoom, gesto de pinza y fallbacks. El gesto inicia el audio si está detenido y muestra un minirreproductor inferior. El lector presenta una mesa oscura y permite ampliar el pliego directamente con pinza o rueda.
 
 Páginas WebP 1200 × 1200 derivadas directamente del archivo suministrado, sin remaquetación. Motor StPageFlip 2.0.7 de licencia MIT alojado localmente. [Documentación del visor](./book/README.md).
+
+## Medición de escucha
+
+En GitHub Pages, la etiqueta de Google carga el destino GA4 `G-817VQBSRZZ`.
+Los eventos propios se envían a ese ID. Las copias locales y otros dominios
+quedan fuera de esta configuración.
+
+| Evento | Registro | Parámetros principales |
+| --- | --- | --- |
+| `track_start` | La pista comienza a sonar o se entra en ella durante la reproducción continua. | `track_number`, `track_title` |
+| `track_engaged` | Una visita a la pista acumula 30 segundos de audio reproducido o la mitad de su duración, lo que ocurra primero. | `track_number`, `track_title`, `listened_seconds` |
+| `track_end` | Se alcanza el final de la pista avanzando durante la reproducción. El porcentaje refleja cuánto audio se reprodujo durante la visita. | `track_number`, `track_title`, `listened_seconds`, `completion_ratio` (0–100) |
+| `player_interaction` | Uso de controles del reproductor o del sistema, selección de pista, ajuste de posición o cambio de repetición. | `track_number`, `player_action`, `player_control` |
+| `poemario_open` | Apertura mediante deslizamiento de la portada. | `open_method` |
+| `poemario_page` | Cambio de página o pliego confirmado por el lector. Se registra la primera página visible. | `book_page` |
+| `platform_click` | Activación de un enlace disponible en Plataformas. | `platform_name` |
+
+Los saltos de posición no suman tiempo. `listened_seconds` mide segundos de
+audio recorridos y puede incluir fragmentos repetidos. `track_end` puede
+ocurrir tras una escucha parcial. Para distinguir esos casos, consulta el
+porcentaje junto al evento. `platform_click` mide la salida desde el sitio.
+La reproducción en la plataforma de destino queda fuera de esta medición.
+
+Para verificar la entrega, abre el sitio publicado con Tag Assistant y revisa
+la secuencia en DebugView de la propiedad Otrapersona. Comprueba que el único
+destino de los eventos propios sea `G-817VQBSRZZ`. Registra los parámetros que
+quieras usar en informes como dimensiones o métricas personalizadas de GA4.
