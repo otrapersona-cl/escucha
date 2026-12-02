@@ -31,3 +31,9 @@ HLS AES-128-CBC con IV derivado de la secuencia del segmento. La clave de 16 byt
 ## Propiedad intelectual
 
 El contenido musical y gráfico está excluido de CC0. [Todos los derechos reservados](./RIGHTS.md), sin perjuicio de la legislación, las condiciones de GitHub y los permisos anteriores válidos.
+
+## Poemario interactivo
+
+El visor de [28 páginas del poemario](https://otrapersona-cl.github.io/escucha/book/) se abre desde la portada mediante deslizamiento horizontal o el botón **Poemario**. Portada inicial y contraportada final individuales; páginas interiores enfrentadas en escritorio (2–3, 4–5, …, 26–27) y lectura de una página en móvil. Incluye paso animado de hoja, botones, teclado, zoom, gesto de pinza y fallbacks. El reproductor sigue sonando en el mismo documento mientras el lector se muestra como diálogo.
+
+Páginas WebP 1200 × 1200 derivadas directamente del archivo suministrado, sin remaquetación. Motor StPageFlip 2.0.7 de licencia MIT alojado localmente. [Documentación del visor](./book/README.md).
