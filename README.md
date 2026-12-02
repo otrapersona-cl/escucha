@@ -40,9 +40,10 @@ Páginas WebP 1200 × 1200 derivadas directamente del archivo suministrado, sin 
 
 ## Medición de escucha
 
-En GitHub Pages, la etiqueta de Google carga el destino GA4 `G-817VQBSRZZ`.
-Los eventos propios se envían a ese ID. Las copias locales y otros dominios
-quedan fuera de esta configuración.
+En GitHub Pages, el sitio carga el contenedor `GTM-W22SLZNB` y publica sus
+eventos en `dataLayer`. El contenedor activa la etiqueta de Google y los siete
+eventos GA4 para `G-817VQBSRZZ`. Las copias locales y otros dominios quedan fuera
+de esta configuración.
 
 | Evento | Registro | Parámetros principales |
 | --- | --- | --- |
@@ -64,3 +65,6 @@ Para verificar la entrega, abre el sitio publicado con Tag Assistant y revisa
 la secuencia en DebugView de la propiedad Otrapersona. Comprueba que el único
 destino de los eventos propios sea `G-817VQBSRZZ`. Registra los parámetros que
 quieras usar en informes como dimensiones o métricas personalizadas de GA4.
+
+En GA4, `track_engaged`, `poemario_page` y `platform_click` son eventos clave.
+Cada objetivo se contabiliza una vez por sesión y no tiene valor monetario predeterminado.

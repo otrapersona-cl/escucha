@@ -1,24 +1,23 @@
 'use strict';
 
 window.otrapersonaAnalytics = (() => {
-  const destination = 'G-817VQBSRZZ';
+  const container = 'GTM-W22SLZNB';
   const enabled = location.origin === 'https://otrapersona-cl.github.io' &&
     location.pathname.startsWith('/escucha/');
 
-  function gtag() { window.dataLayer.push(arguments); }
-
   if (enabled) {
     window.dataLayer = window.dataLayer || [];
-    gtag('js', new Date());
-    gtag('config', destination);
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const tag = document.createElement('script');
     tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + destination;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
     document.head.append(tag);
   }
 
   function event(name, parameters = {}) {
-    if (enabled) gtag('event', name, { ...parameters, send_to: destination });
+    if (!enabled) return;
+    window.dataLayer.push({ otrapersona: null });
+    window.dataLayer.push({ event: name, otrapersona: parameters });
   }
 
   function observePlayer(audio, tracks, duration) {
