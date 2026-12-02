@@ -53,8 +53,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- book/pages/page-{01..28}.webp
-          test "$(git diff --cached --name-only | grep -c '^book/pages/page-[0-9][0-9]\.webp
- || true)" -le 28
           if ! git diff --cached --quiet; then
             git commit -m "content(book): sustituir las 28 páginas por el poemario final"
             git push origin HEAD:main
